@@ -1,38 +1,212 @@
-.App {
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system;
+  color: #f1f5f9;
+  background:
+    linear-gradient(120deg, rgba(10,15,30,0.95), rgba(15,25,60,0.95)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* ================= APP ================= */
+.app {
+  padding: 30px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* ================= HEADER ================= */
+h1 {
   text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ================= SEARCH ================= */
+.search-input {
+  display: block;
+  margin: 0 auto 20px;
+  padding: 14px 18px;
+  width: 340px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  backdrop-filter: blur(12px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.search-input::placeholder {
+  color: #cbd5f5;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ================= GRID ================= */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  perspective: 1200px;
+}
+
+/* ================= COUNTRY CARD ================= */
+.country-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.16),
+    rgba(255,255,255,0.06)
+  );
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: floatIn 0.6s ease forwards;
+}
+
+.country-card:hover {
+  transform: rotateX(8deg) rotateY(-8deg) translateY(-12px);
+  box-shadow:
+    0 35px 70px rgba(0,0,0,0.6),
+    0 0 30px rgba(99,102,241,0.35);
+}
+
+/* ================= FLAG ================= */
+.flag-wrapper {
+  height: 170px;
+  overflow: hidden;
+}
+
+.flag-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.country-card:hover img {
+  transform: scale(1.15);
+}
+
+/* ================= CARD CONTENT ================= */
+.card-content {
+  padding: 16px;
+}
+
+.card-content h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+}
+
+.card-content p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.card-content span {
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+/* ================= MODAL ================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  z-index: 999;
 }
 
-.App-link {
-  color: #61dafb;
+.modal-content {
+  background: rgba(15,25,60,0.95);
+  padding: 25px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 420px;
+  color: #fff;
+  position: relative;
+  animation: scaleIn 0.35s ease;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.7);
 }
 
-@keyframes App-logo-spin {
+.modal-flag {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes floatIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+  .search-input {
+    width: 90%;
+  }
+
+  .modal-content {
+    padding: 20px;
   }
 }
